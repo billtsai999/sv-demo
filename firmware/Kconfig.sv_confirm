@@ -1,0 +1,36 @@
+# Button-confirmed learning of the speaker verification (sv_app.c, sv_bank.h).
+# Include it from the project's Kconfig (the file that defines SV_ACCEPT_THRESHOLD), before Kconfig.zephyr:
+#     rsource "Kconfig.sv_confirm"
+
+config SV_CONFIRM
+	bool "Button-confirmed learning"
+	default y
+	help
+	  A verification that is rejected but close can be confirmed with Button 1 within
+	  SV_CONFIRM_WINDOW_S seconds; it is then stored in the voiceprint bank (the attempt itself
+	  stays rejected). Needs the voiceprint bank (SV_BANK_ENABLE in sv_app.c).
+
+config SV_CONFIRM_GREY_LO
+	int "Lowest final score (x1000) that offers confirmation"
+	range 0 1000
+	default 700
+
+config SV_CONFIRM_ANCHOR_MIN
+	int "Lowest score (x1000) against the enrolled voiceprint alone to learn a confirmed attempt"
+	range 0 1000
+	default 700
+
+config SV_CONFIRM_WINDOW_S
+	int "Seconds to press Button 1 after the rejection"
+	range 1 60
+	default 10
+
+config SV_CONFIRM_MIN_INTERVAL_S
+	int "At most one confirmation per this many seconds"
+	range 0 3600
+	default 60
+
+config SV_BANK_MAX_CONFIRMED
+	int "Most voiceprint bank entries that may come from confirmations (of 40)"
+	range 0 40
+	default 10
