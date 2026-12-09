@@ -1,0 +1,52 @@
+# ---- recordings, logs, personal / biometric data: NEVER commit ----
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.csv
+*.log
+*.bak
+sv_logs/
+*_fixed/
+bg_dmic*/
+*_audio/
+recordings/
+
+# ---- datasets, features, training outputs ----
+*.npz
+*.npy
+*.h5
+*.keras
+*.tflite
+*.tar
+*.tar.gz
+*.zip
+runs/
+features*/
+*_set/
+data/
+datasets/
+ami/
+himia/
+voxceleb*/
+musan/
+rir*/
+tts*/
+wheels/
+
+# ---- Nordic / Edge AI Lab generated model headers (check the terms before publishing) ----
+generated/
+nrf_edgeai_generated/
+**/model_*.h
+sv_nap.h
+
+# ---- build / environment ----
+build*/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store
+.vscode/
+.idea/
