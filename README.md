@@ -55,6 +55,25 @@ pip install numpy scipy pyserial
 python python/sv_demo.py --simulate
 ```
 
+### Hardware
+
+- nRF54LM20 DK (nRF54LM20B)
+- PDM MEMS microphone, tested with the [Adafruit PDM MEMS Microphone](https://www.adafruit.com/product/3492)
+  (powered from the DK's 1.8 V VDD:IO)
+
+| Microphone | nRF54LM20 DK |
+|---|---|
+| 3V  | VDD:IO |
+| GND | GND |
+| SEL | GND (left channel) |
+| CLK | P1.4 |
+| DAT | P1.5 |
+
+Pins are set in `firmware/boards/nrf54lm20dk_nrf54lm20b_cpuapp.overlay`; for another microphone adapt the
+PDM settings in `firmware/src/dmic.c`.
+Wiring follows Nordic's wake word / keyword spotting sample:
+[ww_kws documentation](https://nrfconnectdocs.nordicsemi.com/addons/addon-edge-ai/latest/applications/ww_kws/README.html).
+
 ### Firmware
 1. nRF Connect SDK v3.4.1, board `nrf54lm20dk` (nRF54LM20B).
 2. This repository does **not** ship model weights or generated headers. Before building, add:
