@@ -7,12 +7,37 @@ TTS voices as extra impostors). They show trends, not product-level accuracy.
 It measures how much of the owner/impostor gap is lost when the condition changes (0 = nothing lost),
 independent of the absolute score scale.
 
+## 0. Training data of the final model
+
+| Data | Clips | Speakers | Use |
+|---|---|---|---|
+| Common Voice + VoxCeleb | 157,696 | 9,393 | many real speakers (phones, studios, videos) |
+| Synthetic voices, re-recorded through the board | 42,424 | 874 | the target microphone at several places and distances |
+| HI-MIA (OpenSLR 85) | 47,360 | 296 | real far-field speech (1 / 3 / 5 m microphone arrays) |
+| **Total** | **247,480** | **10,563** | |
+
+The synthetic part was made with the Python scripts `gen_tts.py` → `tts_play.py` / `dmic_record.py` →
+`prep_tts.py` → `merge_tts.py`: 874 Piper TTS voices (`en_US-libritts_r-medium`) say the wake word, the clips are
+played through a loudspeaker and recorded **by the board's own PDM microphone** in three rooms (two places at
+home, an office meeting room) and at 5 / 40 / 80 cm, plus the clean digital clips. The same voice in every room
+and at every distance is one speaker class, so the model learns that room and distance are not identity.
+
+Adding the 80 cm recordings (v1xpd → v1xpd80), tested on synthetic voices **not used in training**:
+
+| Enrolled → test | Owner pass, without 80 cm | with 80 cm |
+|---|---|---|
+| 5 cm → 80 cm | 21 % | **68 %** |
+| 80 cm → 5 cm | 16 % | **70 %** |
+| home → 80 cm | 26 % | **65 %** |
+
+The impostor pass rate stayed around 0.2 %.
+
 ## 1. Distance: near (5 cm) vs. far (20–40 cm)
 
 | Model | Distance drop ratio | Worst cross-distance owner score |
 |---|---|---|
-| baseline | 0.20 | 0.620 |
-| baseline + NAP (k = 3) | 0.15 | 0.749 |
+| v1xpd80: Common Voice + VoxCeleb + re-recorded synthetic voices | 0.20 | 0.620 |
+| v1xpd80 + NAP (k = 3) | 0.15 | 0.749 |
 | + HI-MIA far-field data in training | 0.14 | — |
 | **+ HI-MIA + NAP (final)** | **0.12** | **0.766** |
 
@@ -68,13 +93,14 @@ accepted) was also simulated: safe, but only a quarter of the benefit.
 
 | Idea | Result |
 |---|---|
-| Training on TTS voices only / adding TTS voices | did not improve cross-distance or cross-place scores |
+| Training on synthetic voices only, or adding more clean (digital) synthetic voices | did not improve the owner's cross-distance or cross-place scores |
 | Knowledge distillation from a large open model (ECAPA-TDNN) | no gain for the owner on the device microphone |
 | Wider model, statistics / frequency pooling | no clear gain (all supported by the Axon compiler) |
 | Noise NAP, denoising | no gain (see section 2) |
 
-Lesson: for a small on-device model, real recordings from the target microphone at different distances
-(here: HI-MIA far-field data) and simple on-device adaptation beat more synthetic data.
+Lesson: synthetic voices help when they go through the **real** channel - played in real rooms and recorded
+by the target microphone at several distances (section 0). More clean synthetic speech does not. Together
+with real far-field speech (HI-MIA) and simple on-device adaptation, this beats more data of the same kind.
 
 ## 5. Practical lessons
 
