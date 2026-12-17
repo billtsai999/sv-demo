@@ -1,10 +1,6 @@
 # On-device speaker verification after a wake word (nRF54LM20 + Axon NPU)
 
-
-
 https://github.com/user-attachments/assets/f398c26e-c93d-4a35-91a5-8dd07fa25fd0
-
-
 
 A personal demo project: after the wake word **"Hi Nordic"** is detected, a small speaker-verification
 model running on the **Axon NPU** of the Nordic **nRF54LM20** decides whether the speaker is the enrolled
@@ -44,6 +40,7 @@ docs/              design notes and experiment results
 | `train_sv.py` | model training (AAM-softmax, feature-domain noise / reverb / colouration augmentation), int8 export |
 | `frontend.py` | log-mel front end shared by every script (the firmware mirrors it) |
 | `prep_cv.py`, `prep_vox.py`, `prep_ami.py`, `prep_himia.py` | dataset -> feature files |
+| `gen_tts.py`, `tts_play.py`, `dmic_record.py`, `prep_tts.py`, `merge_tts.py` | synthetic voices (Piper TTS) played to the board and re-recorded by its microphone at several places / distances -> feature files |
 | `prep_noise.py`, `prep_rir.py`, `select_musan.py`, `merge_sets.py` | augmentation data, merging feature sets |
 | `nap_eval.py`, `make_sv_nap.py` | learn the NAP projection, write `sv_nap.h` for the firmware |
 | `export_for_device.py`, `export_tables.py` | test vectors and `sv_tables.h` |
@@ -112,6 +109,7 @@ See [docs/RESULTS.md](docs/RESULTS.md) for what was tried and what worked.
 - **No recordings, voiceprints, datasets, features or model weights are included.**
 - Datasets used for training (download them yourself and follow their licenses):
   Common Voice (CC0), AMI Meeting Corpus (CC BY 4.0), HI-MIA (OpenSLR 85, Apache 2.0),
+  Piper TTS voices `en_US-libritts_r-medium` (synthetic training voices; generated audio not included),
   VoxCeleb, MUSAN — check the current terms on their official pages.
 
 ## Disclaimer
