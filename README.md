@@ -1,6 +1,10 @@
 # On-device speaker verification after a wake word (nRF54LM20 + Axon NPU)
 
-> **Demo:** _put a 30-second GIF / video link here: enroll -> owner accepted -> other person rejected -> button learning_
+
+
+https://github.com/user-attachments/assets/f398c26e-c93d-4a35-91a5-8dd07fa25fd0
+
+
 
 A personal demo project: after the wake word **"Hi Nordic"** is detected, a small speaker-verification
 model running on the **Axon NPU** of the Nordic **nRF54LM20** decides whether the speaker is the enrolled
